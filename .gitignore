@@ -1,0 +1,44 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# uv
+# uv.lock is committed (this is an application, not a library)
+
+# Tool caches (ruff, pytest, ...). ty caches under XDG_CACHE_HOME so it
+# does not need a project-level entry.
+.cache/
+
+# Coverage
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Textual
+.textual_devtools/
+
+# local MongoDB data directory
+mongo-data/
+
+# claude local settings
+.claude/settings.local.json

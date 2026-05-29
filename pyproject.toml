@@ -1,0 +1,99 @@
+[project]
+name = "tongo"
+version = "0.0.1"
+description = "A keyboard-driven TUI for MongoDB"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12"
+authors = [{ name = "Francesco Faraone" }]
+keywords = ["mongodb", "tui", "textual", "database", "cli"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Environment :: Console :: Curses",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Database",
+    "Topic :: Database :: Front-Ends",
+    "Topic :: Terminals",
+]
+dependencies = [
+    "textual>=8.0",
+    "motor>=3.0",
+    "dynaconf>=3.0",
+    "tomlkit>=0.15",
+]
+
+[project.scripts]
+tongo = "tongo.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/ffaraone/tongo"
+Repository = "https://github.com/ffaraone/tongo"
+Issues = "https://github.com/ffaraone/tongo/issues"
+
+[dependency-groups]
+dev = [
+    "textual-dev>=1.0",
+    "ruff>=0.15",
+    "ty>=0.0.40",
+    "pytest>=9.0",
+    "pytest-asyncio>=1.0",
+    "pymongo>=4.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tongo"]
+
+[tool.uv]
+# Make `uv add <pkg>` pin to the latest major only -- e.g. produce
+# `pkg>=X.Y,<X+1` instead of an exact-version lower bound. Keeps the
+# floor explicit while still accepting compatible upgrades.
+add-bounds = "major"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+cache-dir = ".cache/ruff"
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "N",    # pep8-naming
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "C4",   # flake8-comprehensions
+    "SIM",  # flake8-simplify
+    "RUF",  # ruff-specific
+]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+
+[tool.ty.environment]
+python-version = "3.12"
+
+[tool.ty.src]
+include = ["src/tongo"]
+
+[tool.ty.terminal]
+error-on-warning = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+cache_dir = ".cache/pytest"

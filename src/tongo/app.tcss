@@ -1,0 +1,74 @@
+/* tongo — three-pane layout */
+
+#main {
+    height: 1fr;
+    layout: horizontal;
+}
+
+#sidebar {
+    width: 30%;
+    min-width: 24;
+    height: 100%;
+}
+
+#right {
+    width: 1fr;
+    height: 100%;
+    layout: vertical;
+}
+
+#editor {
+    height: 50%;
+}
+
+#results {
+    height: 1fr;
+}
+
+.pane {
+    border: round $accent;
+    padding: 1;
+    content-align: left top;
+}
+
+#status-bar {
+    height: 1;
+    background: $panel;
+    color: $text-muted;
+    padding: 0 1;
+}
+
+/* New-connection modal */
+
+NewConnectionModal {
+    align: center middle;
+}
+
+#modal-body {
+    width: 60;
+    height: auto;
+    padding: 1 2;
+    border: round $accent;
+    background: $surface;
+}
+
+#modal-title {
+    text-style: bold;
+    margin-bottom: 1;
+    width: 100%;
+    content-align: center middle;
+}
+
+.modal-label {
+    margin-top: 1;
+}
+
+#modal-buttons {
+    margin-top: 1;
+    align-horizontal: right;
+    height: auto;
+}
+
+#modal-buttons Button {
+    margin-left: 1;
+}
